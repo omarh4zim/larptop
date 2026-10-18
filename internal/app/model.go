@@ -194,7 +194,9 @@ func (m *Model) Theme() *ui.Theme { return m.th }
 
 func (m *Model) Init() tea.Cmd {
 	cmds := []tea.Cmd{m.frame(time.Millisecond)}
-	if !m.opts.ForcedColor && m.rend.Profile != ui.TrueColor {
+	// Ask the terminal whether it does 24-bit color. The Linux console
+	// doesn't understand the question, and we know its answer anyway.
+	if !m.opts.ForcedColor && !m.opts.Console && m.rend.Profile != ui.TrueColor {
 		cmds = append(cmds, tea.RequestCapability("RGB"), tea.RequestCapability("Tc"))
 	}
 	return tea.Batch(cmds...)
