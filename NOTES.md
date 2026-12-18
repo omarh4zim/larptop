@@ -100,7 +100,7 @@ values).
   - `AppName` names interpreters after the script they run, `npm exec`
     after the package, and `sh -c` wrappers after the wrapped command.
   - A child joins its parent's group when the names match (`rea` ~
-    `rea-agents`), and same-name groups merge (`claude ×4`).
+    `rea-agents`), and same-name groups merge (`node ×4`).
 - **Process list**: refreshed every second on the procs page, every 3 s
   elsewhere (`sys.ProcsFast`).
 
@@ -124,7 +124,7 @@ tmux -L larptest send-keys -t t 2
 tmux -L larptest capture-pane -t t -e -p -N > frame.ansi
 ```
 
-Kill dialogs in tests can land on real processes (Claude's included); press
+Kill dialogs in tests can land on real processes; press
 Esc, never `t` or `9`.
 
 ## Ideas, not built

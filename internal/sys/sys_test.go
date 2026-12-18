@@ -14,7 +14,7 @@ func TestAppName(t *testing.T) {
 		argv []string
 		want string
 	}{
-		{"claude", []string{"claude"}, "claude"},
+		{"node", []string{"node"}, "node"},
 		{"npm exec rea-ag", []string{"npm exec rea-agents@6.5.0 mcp"}, "rea-agents"},
 		{"sh", []string{"sh", "-c", "'rea' mcp"}, "rea"},
 		{"MainThread", []string{"node", "/home/bucks/.npm/_npx/ad9a/node_modules/.bin/rea", "mcp"}, "rea"},
@@ -39,11 +39,11 @@ func TestGroupProcs(t *testing.T) {
 	ps := []Proc{
 		{PID: 1, PPID: 0, App: "systemd"},
 		{PID: 10, PPID: 1, App: "bash"},
-		{PID: 20, PPID: 10, App: "claude", RSS: 400},
+		{PID: 20, PPID: 10, App: "node", RSS: 400},
 		{PID: 21, PPID: 20, App: "rea-agents", RSS: 80},
 		{PID: 22, PPID: 21, App: "rea", RSS: 1},
 		{PID: 23, PPID: 22, App: "rea", RSS: 270},
-		{PID: 30, PPID: 10, App: "claude", RSS: 300},
+		{PID: 30, PPID: 10, App: "node", RSS: 300},
 		{PID: 2, PPID: 0, App: "kthreadd", Kernel: true},
 	}
 	gs := GroupProcs(ps)
@@ -51,14 +51,14 @@ func TestGroupProcs(t *testing.T) {
 	for _, g := range gs {
 		got[g.Name] = len(g.PIDs)
 	}
-	want := map[string]int{"claude": 2, "rea-agents": 3, "systemd": 1, "bash": 1, "kernel": 1}
+	want := map[string]int{"node": 2, "rea-agents": 3, "systemd": 1, "bash": 1, "kernel": 1}
 	for k, v := range want {
 		if got[k] != v {
 			t.Errorf("group %s has %d procs, want %d (all: %v)", k, got[k], v, got)
 		}
 	}
-	if gs[0].Name != "claude" || gs[0].RSS != 700 {
-		t.Errorf("biggest group = %s %d, want claude 700", gs[0].Name, gs[0].RSS)
+	if gs[0].Name != "node" || gs[0].RSS != 700 {
+		t.Errorf("biggest group = %s %d, want node 700", gs[0].Name, gs[0].RSS)
 	}
 }
 

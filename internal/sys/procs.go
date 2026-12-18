@@ -320,8 +320,8 @@ func prefixSep(x, y string) bool {
 
 // GroupProcs folds helper processes into the app that started them (a child
 // joins its parent when their names match, like rea-agents -> sh 'rea' ->
-// node rea), then merges groups that share a name (four claude sessions
-// become one "claude x4"). Kernel threads become one group.
+// node rea), then merges groups that share a name (four node processes
+// become one "node x4"). Kernel threads become one group.
 func GroupProcs(ps []Proc) []ProcGroup {
 	byPID := make(map[int]*Proc, len(ps))
 	for i := range ps {
