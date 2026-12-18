@@ -1,9 +1,15 @@
 # larptop
 
-A terminal monitor for LarpServer. It does htop's job and also watches the
-things this particular box needs watched: the charger, the worn battery, the
+**A terminal dashboard for a home Linux server running on an old laptop.** It does htop's job
+and also watches the things a laptop-as-server needs watched: the charger, the worn battery, the
 Wi-Fi link, Tailscale, the firewall, logins, open ports and updates. Has themes,
 a mascot, and more animations than a server monitor needs.
+
+![larptop home page, synthwave theme, with the "running hot" demo alert](docs/screenshot.png)
+
+**Built with:** Go · Bubble Tea (input and terminal setup) · its own cell-grid renderer that
+only redraws changed cells. Reads everything from `/proc`, `/sys`, `journalctl`, `systemctl`
+and sysstat without root. Linux only.
 
 ```
 larptop            # run it (q quits)
@@ -92,11 +98,9 @@ them when it quits.
 
 ## Build
 
-Go lives in `~/.local/go` (no sudo needed):
+Needs Go (see `go.mod` for the version):
 
 ```
-export PATH=$HOME/.local/go/bin:$PATH
-cd ~/projects/larptop
 go test ./...
 go build -trimpath -ldflags "-s -w" -o ~/.local/bin/larptop .
 ```

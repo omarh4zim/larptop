@@ -1,4 +1,4 @@
-// larptop is a terminal monitor for LarpServer: htop's job plus everything
+// larptop is a terminal monitor for a home Linux server: htop's job plus everything
 // this box in particular needs watching (power, Wi-Fi, Tailscale, firewall,
 // updates), with themes and too many animations.
 package main
@@ -46,7 +46,7 @@ func main() {
 		showVersion = flag.Bool("version", false, "print the version")
 	)
 	flag.Usage = func() {
-		fmt.Fprintf(os.Stderr, "larptop %s: a monitor for LarpServer\n\nusage: larptop [flags]\n\n", version)
+		fmt.Fprintf(os.Stderr, "larptop %s: a terminal monitor for a home Linux server\n\nusage: larptop [flags]\n\n", version)
 		flag.PrintDefaults()
 		fmt.Fprintf(os.Stderr, "\nkeys: 1-5 pages, t theme, z chill, h health, ? help, q quit\n")
 	}
